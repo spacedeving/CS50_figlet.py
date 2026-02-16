@@ -1,0 +1,29 @@
+figlet.py
+
+import sys
+import random
+from pyfiglet import Figlet
+
+def fig_text():
+    figlet = Figlet()
+    # Check command-line arguments
+    if len(sys.argv) == 1:
+        # No font specified — choose a random one
+        font = random.choice(figlet.getFonts())
+    elif len(sys.argv) == 3 and sys.argv[1] in ["-f", "--font"]:
+        # Font specified — use it if valid
+        font = sys.argv[2]
+        if font not in figlet.getFonts():
+            sys.exit("Invalid usage")
+    else:
+        # Invalid number of arguments or incorrect flag
+        sys.exit("Invalid usage")
+
+    figlet.setFont(font=font)
+
+    text = input("Input: ")
+
+    print("Output: ")
+    print(figlet.renderText(text))
+
+fig_text()
